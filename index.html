@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MH Decor Hub – Home decor ideas and guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+ --bg:#E3E9E6;--surface:#FBFCFB;--ink:#2A2230;--muted:#625B69;--brass:#8A5F1C;--on-brass:#fff;--line:#C8D1CD;--shadow:rgba(42,34,48,.16);
+ --head:"Young Serif",Georgia,"Times New Roman",serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#161F1C;--surface:#212C28;--ink:#EEF1F0;--muted:#A5B0AB;--brass:#D9AB5E;--on-brass:#1B1710;--line:#34433D;--shadow:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161F1C;--surface:#212C28;--ink:#EEF1F0;--muted:#A5B0AB;--brass:#D9AB5E;--on-brass:#1B1710;--line:#34433D;--shadow:rgba(0,0,0,.4)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font:24px/1 var(--head);text-decoration:none}
+nav{display:flex;gap:22px;align-items:center;font-weight:600}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--brass);color:var(--on-brass);padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+nav a.btn{color:var(--on-brass)}
+.btn:hover{filter:brightness(1.08)}
+
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:24px 0 44px}
+.hero h1,.pagetitle{font:clamp(36px,5.6vw,60px)/1.06 var(--head);margin:0 0 16px;letter-spacing:-.01em}
+.hero p,.lead{color:var(--muted);max-width:44ch;margin:0 0 24px}
+.room{border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -22px var(--shadow);line-height:0}
+.room svg{width:100%;height:auto}
+
+h2.sec{font:28px/1.2 var(--head);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.mood{display:flex;align-items:center;gap:9px;font:600 15px var(--body);padding:7px 15px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mood i{width:20px;height:20px;border-radius:50%;display:block}
+.mood[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* paint-chip cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;padding-bottom:56px}
+.chip{display:block;text-decoration:none;background:var(--surface);padding:10px 10px 18px;border-radius:6px;box-shadow:0 1px 0 var(--line),0 14px 26px -16px var(--shadow);transition:transform .2s}
+.chip:hover{transform:translateY(-5px) rotate(-.6deg)}
+.swatch{height:230px;border-radius:3px;display:grid;place-items:center}
+.info{padding:14px 8px 0}
+.tone{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.tone i{width:12px;height:12px;border-radius:50%;display:block}
+.chip h3{font:21px/1.25 var(--head);margin:0 0 8px}
+.chip p{margin:0;color:var(--muted);font-size:15.5px}
+
+article{max-width:700px;margin:0 auto;padding:16px 0 70px}
+.banner{height:260px;border-radius:22px;display:grid;place-items:center;margin:20px 0 28px}
+.banner svg{width:96px;height:96px}
+article h1{font:clamp(32px,5vw,46px)/1.1 var(--head);margin:6px 0 16px}
+article h2{font:23px/1.3 var(--head);margin:30px 0 6px;display:flex;align-items:center;gap:10px}
+article h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+article p{margin:0 0 16px}
+.meta{font-size:14.5px;color:var(--muted)}
+.back{font-weight:600;color:var(--brass);text-decoration:none}
+.pal{margin-top:34px}
+.pal b{display:block;font:19px var(--head);font-weight:400;margin-bottom:10px}
+.pal div{display:flex;border-radius:12px;overflow:hidden;height:54px}
+.pal span{flex:1}
+.cta{background:var(--surface);border-radius:18px;padding:24px;margin-top:30px;box-shadow:0 14px 26px -18px var(--shadow)}
+.cta h3{font:21px var(--head);margin:0 0 6px;font-weight:400}
+
+article ul{padding-left:20px;margin:0 0 16px}article li{margin-bottom:6px}label{display:block;font-weight:600;margin-bottom:14px}input,textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:780px){.hero{grid-template-columns:1fr}.hide-sm{display:none}nav{gap:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <a class="brand" href="#home"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M3 28V12a10 10 0 0 1 20 0v16z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 24V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>MH Decor Hub</a>
+  <nav><a class="hide-sm" href="#home">Home</a><a href="#blog">Blog</a><a class="hide-sm" href="#about">About</a><a class="hide-sm" href="#contact">Contact</a><a class="btn" href="https://www.pinterest.com/mhdecorhub" target="_blank" rel="noopener">Pinterest</a></nav>
+ </header>
+ <main id="view"></main>
+ <footer><span>© 2026 MH Decor Hub</span><span><a href="#about">About Us</a> &nbsp; <a href="#contact">Contact Us</a> &nbsp; <a href="#privacy">Privacy Policy</a></span><a href="https://www.pinterest.com/mhdecorhub" target="_blank" rel="noopener">pinterest.com/mhdecorhub</a></footer>
+</div>
+<script>
+var PIN="https://www.pinterest.com/mhdecorhub";
+var POSTS = [
+  {id:"top-10-cozy-bedroom-lamps", cat:"Lighting", board:"Aesthetic Lighting Ideas & Mood Lamps", pins:8, date:"December 3, 2026", color:"#C9A24B",
+   title:"Top 10 cozy bedroom lamps for a warm, relaxing night",
+   excerpt:"From mushroom lamps to plug-in sconces, ten lamp styles that make a bedroom feel calm.",
+   body:[
+    ["", "The right lamp can turn a plain bedroom into a calm retreat. These ten styles cover different budgets, room sizes and tastes. Whichever you choose, use a warm white bulb (around 2700K) so the light feels soft in the evening."],
+    ["1. Warm-glow table lamp", "A classic fabric shade spreads light gently and hides the bulb. It is the safest choice for a bedside table and works with almost any style."],
+    ["2. Mushroom lamp", "Its rounded dome gives a soft, even glow. It is small, so it suits narrow nightstands and desks."],
+    ["3. Sunset projection lamp", "It throws a warm band of orange and pink onto the wall. Use it as mood lighting, not as a reading light."],
+    ["4. Salt lamp", "A salt lamp gives off a low amber glow that is lovely for winding down. It is decorative, so keep another lamp for reading."],
+    ["5. Paper lantern lamp", "A paper or rice-paper shade diffuses light and makes the room feel airy. It is light and often affordable."],
+    ["6. Plug-in wall sconce", "A sconce frees up your nightstand and adds a boutique-hotel feel. Choose one with a swing arm if you read in bed."],
+    ["7. Dimmable touch lamp", "Tap to go from bright to dim without searching for a switch. It is practical for anyone who likes to adjust light through the evening."],
+    ["8. Ceramic base lamp", "A glazed or textured ceramic base is decor even when the lamp is off. Pick a colour that matches your bedding."],
+    ["9. Rattan or woven lamp", "Natural fibres cast patterned light and suit boho, coastal and warm minimal rooms."],
+    ["10. LED strip or fairy lights", "Place them behind the headboard or along a shelf for gentle background light. They work best together with a proper lamp, not instead of one."],
+    ["How to choose", "Check the bulb type and brightness before you buy. For reading, aim for a lamp that gives enough light on the page. For mood, pick a lower brightness or a dimmer. Make sure the lamp base is stable on your nightstand and the cable is long enough to reach the socket."]
+   ]},
+  {id:"space-saving-kitchen-gadgets", cat:"Home Gadgets", board:"Best Home Gadgets & Smart Storage", pins:6, date:"December 3, 2026", color:"#5E7A8A",
+   title:"9 best space-saving kitchen gadgets for small kitchens",
+   excerpt:"Stackable bins, magnetic strips and under-sink caddies that give you counter and cupboard space back.",
+   body:[
+    ["", "A small kitchen is easier to enjoy when every item has a place. These nine gadgets save space without making the room look busy."],
+    ["1. Stackable clear bins", "They show what you have in the pantry and use the full height of a shelf. Label the front to keep things quick to find."],
+    ["2. Under-shelf baskets", "A basket that hooks under a shelf adds a new storage layer for wraps, bags or small packets."],
+    ["3. Magnetic knife strip", "Mount it on the wall and free a whole drawer or counter block. Keep it out of reach of children."],
+    ["4. Pull-out under-sink caddy", "A two-tier caddy turns the awkward space around pipes into organized storage for cleaning products."],
+    ["5. Roll-up or over-sink dish rack", "It dries dishes above or inside the sink and disappears when you are done."],
+    ["6. Collapsible silicone colander", "It folds flat to a few centimetres, so it fits in a drawer instead of taking a whole cupboard."],
+    ["7. Nesting bowls and measuring cups", "Sets that stack inside each other save a lot of room compared with loose pieces."],
+    ["8. Wall rail with hooks", "Hang pans, spoons and mugs on a rail. It frees cupboard space and adds a decor element."],
+    ["9. Lazy Susan turntable", "In a corner cupboard or on a shelf, it lets you reach items at the back without removing everything in front."],
+    ["Before you buy", "Measure your shelves and drawers first. A gadget only saves space if it fits the spot you picked for it, so write down the width, depth and height."]
+   ]},
+  {id:"smart-home-gadgets", cat:"Home Gadgets", board:"Best Home Gadgets & Smart Storage", pins:6, date:"December 3, 2026", color:"#4B5C66",
+   title:"7 smart home gadgets that make everyday life easier",
+   excerpt:"Smart plugs, bulbs, doorbells and more: what each one does and who it suits.",
+   body:[
+    ["", "Smart gadgets are most useful when they solve a daily annoyance. Start with one or two and add more only if you use them."],
+    ["1. Smart plugs", "Plug a lamp or fan into one and control it from your phone or a timer. They are cheap and a good first step."],
+    ["2. Smart bulbs", "They let you change brightness and colour temperature and set schedules. Warm settings in the evening make a room feel cozy."],
+    ["3. Robot vacuum", "It handles daily dust while you are out. It works best in rooms with open floors and few cables."],
+    ["4. Video doorbell", "See who is at the door from your phone. Check where the footage is stored and what the privacy settings are."],
+    ["5. Smart speaker or display", "Use it for timers, music, reminders and controlling other devices by voice."],
+    ["6. Air quality monitor", "It shows humidity, dust and carbon dioxide, which helps you decide when to open a window or use a purifier."],
+    ["7. Smart power strip", "Switch off a whole desk or TV area at once and cut standby power."],
+    ["Check before you buy", "Make sure a gadget works with your phone, your Wi-Fi and any other smart devices you own. Read the privacy settings and keep the device software updated."]
+   ]},
+  {id:"budget-home-decor-ideas", cat:"Quick Ideas", board:"Quick Home Decor Ideas & Cozy Room Inspo", pins:7, date:"December 2, 2026", color:"#8A9A8F",
+   title:"10 budget home decor ideas for a fresh new look",
+   excerpt:"Simple changes that cost little but make your rooms feel new.",
+   body:[
+    ["", "You do not need a big budget to freshen a home. These ten ideas focus on small changes that make the biggest visual difference."],
+    ["1. Swap cushion covers", "New covers cost far less than new cushions and change a sofa’s whole mood."],
+    ["2. Add a throw blanket", "Drape one over a chair or the end of the bed for instant warmth and texture."],
+    ["3. Bring in plants", "Even one plant adds colour and life. Pothos and snake plants are forgiving."],
+    ["4. Paint one wall", "A single feature wall in a soft, rich colour changes a room without the cost of repainting everything."],
+    ["5. Hang a mirror", "A mirror opposite a window brightens the room and makes it feel bigger."],
+    ["6. Frame your favourite prints", "A few matching frames make photos or printed art look like a planned gallery."],
+    ["7. Clear one surface", "Remove half of what is on a shelf or table and style the rest. Empty space makes the remaining objects look better."],
+    ["8. Change the bulbs", "Warm white bulbs make a room feel cozier at once, and they cost very little."],
+    ["9. Use a tray", "A tray groups candles, a vase and a book into one neat vignette."],
+    ["10. Shop second-hand", "Thrift stores and markets are good for vases, frames and baskets that look unique."]
+   ]},
+  {id:"how-to-layer-lighting", cat:"Lighting", board:"Aesthetic Lighting Ideas & Mood Lamps", pins:8, date:"December 2, 2026", color:"#B8873B",
+   title:"How to layer lighting in any room",
+   excerpt:"Ambient, task and accent light: a simple method to make every room feel balanced.",
+   body:[
+    ["", "Most rooms look flat because they rely on a single ceiling light. Designers use layers of light, and you can do the same at home."],
+    ["Layer 1: Ambient light", "This is the general light of the room, from a ceiling fixture or a few lamps. It should be bright enough to move around safely but not harsh."],
+    ["Layer 2: Task light", "Task lights help you do something specific, such as reading, cooking or working. Put them close to where you need them and aim them at the task."],
+    ["Layer 3: Accent light", "Accent light adds mood. Use LED strips, fairy lights or a small lamp on a shelf to highlight art, plants or textures."],
+    ["Use dimmers", "A dimmer or smart bulb lets one lamp work for both bright and quiet moments. It is one of the easiest upgrades you can make."],
+    ["Match the bulb colour", "Use warm white bulbs in living rooms and bedrooms and slightly cooler white in kitchens and workspaces. Keep colours consistent within one room."],
+    ["Try it room by room", "In a living room, use two or three lamps at different heights. In a bedroom, add soft bedside lights. In a kitchen, add under-cabinet light for the counter."]
+   ]},
+  {id:"cozy-home-warm-living", cat:"Cozy Home", board:"Cozy Home Decor & Warm Living Space", pins:14, date:"December 2, 2026", color:"#B07F5C",
+   title:"Cozy home decor: how to build a warm living space",
+   excerpt:"Warm neutrals, chunky knits and candlelight turn any living room into a place you want to stay in.",
+   body:[
+    ["", "A cozy room is not about buying more. It is about choosing softness, warmth and a calm colour palette, and repeating them across the space."],
+    ["Start with warm neutrals", "Beige, oatmeal, soft brown and muted white make a quiet base. Add one deeper tone, like rust or olive, so the room does not look flat."],
+    ["Layer chunky textures", "A chunky knit blanket over the sofa arm, a thick rug and a few textured cushions add comfort and depth at once."],
+    ["Use candles and soft light", "Replace harsh ceiling light with candles and a lamp or two. Warm, low light is the fastest way to make a room feel inviting."],
+    ["Create a reading nook", "One chair, a small side table and a blanket in a quiet corner gives the room a place to slow down."]
+   ]},
+  {id:"handmade-christmas-decor", cat:"Christmas DIY", board:"Handmade Christmas Decor & DIYs", pins:13, date:"December 2, 2026", color:"#9B3D3D",
+   title:"Handmade Christmas decor ideas that look expensive",
+   excerpt:"Budget-friendly DIY ornaments, a styled tree, a rustic mantel and a warm front porch.",
+   body:[
+    ["", "Handmade decor gives the holidays a personal feel, and most of it costs very little. Pick a small colour palette and keep it consistent."],
+    ["Make simple ornaments", "Dried orange slices, salt dough shapes and ribbon bows are cheap, easy and look good on a tree or tied to gifts."],
+    ["Style the tree with a theme", "Choose two or three colours and one natural material, such as wood or cotton. A tree with a clear theme always looks more polished."],
+    ["Dress the mantel", "Pine branches, candles and a few wooden pieces make a rustic mantel without much effort."],
+    ["Welcome guests at the door", "A wreath, a lantern and a basket by the front door set the mood before anyone walks in."]
+   ]},
+  {id:"quick-home-decor-ideas", cat:"Quick Ideas", board:"Quick Home Decor Ideas & Cozy Room Inspo", pins:7, date:"December 2, 2026", color:"#8A9A8F",
+   title:"Quick home decor ideas you can try today",
+   excerpt:"Small, low-cost changes for a cozy, warm minimalist room, with no big project needed.",
+   body:[
+    ["", "You can change how a room feels in an afternoon. These ideas are cheap and do not need tools."],
+    ["Move the furniture", "Angle a chair toward the window or pull the sofa off the wall. A new layout feels like a new room."],
+    ["Add a reading corner", "One comfortable chair, a lamp and a small shelf of books is enough."],
+    ["Keep it warm and minimal", "Fewer objects in warmer colours look calmer and more expensive than a crowded shelf."],
+    ["Refresh on a budget", "New cushion covers, a throw and one plant can complete a budget room makeover."]
+   ]},
+  {id:"afrohemian-boho-decor", cat:"Afrohemian Boho", board:"Afrohemian Boho Decor & African Style", pins:5, date:"December 1, 2026", color:"#A9714F",
+   title:"Afrohemian decor: African-inspired boho for your home",
+   excerpt:"Woven baskets, earthy textiles and layered patterns bring warmth and culture into a room.",
+   body:[
+    ["", "Afrohemian style mixes bohemian comfort with African craftsmanship. The result is earthy, layered and full of personality."],
+    ["Hang woven wall baskets", "A group of handwoven baskets in different sizes works like wall art and adds natural texture."],
+    ["Choose earthy textiles", "Mud cloth cushions, jute rugs and linen in terracotta, sand and deep brown tones feel rooted and warm."],
+    ["Layer tribal patterns carefully", "Use geometric patterns in two or three shades only. Let one pattern lead and keep the others quiet."],
+    ["Bring in natural materials", "Wood, rattan and clay objects connect the pattern and texture and keep the room balanced."]
+   ]},
+  {id:"home-gadgets-smart-storage", cat:"Home Gadgets", board:"Best Home Gadgets & Smart Storage", pins:6, date:"December 1, 2026", color:"#5E7A8A",
+   title:"Best home gadgets and smart storage ideas",
+   excerpt:"Clear bins, under-sink organizers and neat desk accessories that make a home work better.",
+   body:[
+    ["", "A tidy home is easier to enjoy, and good storage is the quickest way to get there."],
+    ["Organize the kitchen with clear bins", "Clear pantry bins show you what you have and keep dry food fresh. Label them for a clean, uniform look."],
+    ["Use the space under the sink", "A two-tier organizer or a pull-out caddy turns a messy cupboard into usable storage."],
+    ["Keep the desk simple", "A small tray, a cable box and one pen holder are enough. Everything else can go in a drawer."],
+    ["Choose pieces that look good", "Pick storage in matching colours and materials so organization becomes part of the decor."]
+   ]},
+  {id:"blue-bedroom-decor", cat:"Blue Bedroom", board:"Cool Blue Bedroom Decor & Aesthetic", pins:4, date:"December 1, 2026", color:"#7F9AA3",
+   title:"Cool blue bedroom decor for a calm retreat",
+   excerpt:"Glacier blue walls, icy bedding and soft lighting for a peaceful, modern bedroom.",
+   body:[
+    ["", "Blue is one of the most restful colours for a bedroom. Soft, cool shades help the room feel quiet and clean."],
+    ["Pick a soothing wall colour", "Glacier blue and pale grey-blue reflect light and keep a small room feeling open."],
+    ["Try colour drenching", "Painting walls, trim and even the ceiling in the same blue creates a deep, modern look."],
+    ["Layer icy bedding", "White, pale blue and soft grey linen with one darker blue cushion keeps the bed fresh and inviting."],
+    ["Add soft ambient lighting", "A warm bedside lamp balances the cool colours so the room does not feel cold."]
+   ]},
+  {id:"mirror-wall-decor", cat:"Mirrors", board:"Mirror Wall Decor Ideas & Styling", pins:9, date:"December 1, 2026", color:"#6E8B78",
+   title:"Mirror wall decor ideas that brighten a room",
+   excerpt:"Wavy wall mirrors, arched floor mirrors and entryway console setups that add light and depth.",
+   body:[
+    ["", "A mirror is decor and a light source in one. Used well, it makes a small room look larger and brighter."],
+    ["Try a wavy wall mirror", "Organic, curved edges soften straight walls and look like a piece of modern art."],
+    ["Lean an arched floor mirror", "A tall arched mirror in a bedroom or hallway adds height and a little luxury, and is easy to move."],
+    ["Style the entryway", "Hang a mirror above a slim console table with a lamp and a small tray. It is useful and welcoming."],
+    ["Place it opposite a window", "Daylight bounces across the room and doubles the brightness, which helps small spaces most."]
+   ]},
+  {id:"aesthetic-lighting-ideas", cat:"Lighting", board:"Aesthetic Lighting Ideas & Mood Lamps", pins:8, date:"November 30, 2026", color:"#C9A24B",
+   title:"Aesthetic lighting ideas and mood lamps for a cozy room",
+   excerpt:"Fairy lights, sunset lamps, mushroom table lamps and hidden LED strips set the mood.",
+   body:[
+    ["", "Lighting changes the feel of a room more than furniture does. A few small lights can replace one harsh bulb."],
+    ["Hang warm fairy lights", "String lights around a headboard, a shelf or a window for a soft, dreamy glow."],
+    ["Add a sunset lamp", "A sunset projection lamp casts warm colour on the wall and works well in a bedroom or corner."],
+    ["Choose a mushroom table lamp", "Its rounded shape gives a gentle glow and looks charming on a bedside table or desk."],
+    ["Hide LED strips", "Place strips behind a bed, shelf or TV so you see the light but not the cable."]
+   ]},
+  {id:"modern-luxury-living-room", cat:"Luxury Living", board:"Modern Luxury Living Room Design", pins:7, date:"November 30, 2026", color:"#2F3E39",
+   title:"Modern luxury living room ideas",
+   excerpt:"Fluted wood panels, LED cove lighting, curved boucle sofas and marble coffee tables.",
+   body:[
+    ["", "A luxury living room is about refined materials and clean shapes, not about filling the room."],
+    ["Add fluted wood paneling", "Vertical wood slats on a feature wall give depth and a warm, high-end feel."],
+    ["Use LED cove lighting", "Light hidden along the ceiling edge gives a soft, even glow and makes the room look taller."],
+    ["Choose a curved boucle sofa", "Rounded forms and a soft textured fabric look modern and comfortable together."],
+    ["Finish with a marble coffee table", "A marble top adds contrast to the soft fabrics. Keep the styling simple with one book and one vase."]
+   ]},
+  {id:"aesthetic-room-decor", cat:"Aesthetic Room", board:"Aesthetic Room Decor & Trendy Ideas", pins:5, date:"November 28, 2026", color:"#C4868E",
+   title:"Aesthetic room decor: trendy ideas for any space",
+   excerpt:"Sleek accents, warm bedroom styling, stylish wall art and cozy lighting for a personal sanctuary.",
+   body:[
+    ["", "An aesthetic room feels planned and personal. Pick a mood first, then choose objects that match it."],
+    ["Use sleek modern accents", "A few clean-lined pieces, like a metal frame or a ceramic vase, give the room a modern base."],
+    ["Style the bedroom warmly", "Soft bedding, a warm lamp and neutral colours make a bedroom relaxing."],
+    ["Hang wall art with intention", "One large print or a small, balanced group looks better than many scattered frames."],
+    ["Make a small space your own", "In an apartment, add personal touches such as photos, plants and lighting so the room reflects you."]
+   ]}
+];
+
+var NAMES={"Cozy Home":"Toasted Oat","Christmas DIY":"Holly Berry","Quick Ideas":"Soft Sage","Afrohemian Boho":"Baked Earth","Home Gadgets":"Slate Blue","Blue Bedroom":"Glacier","Mirrors":"Eucalyptus","Lighting":"Candle Glow","Luxury Living":"Deep Pine","Aesthetic Room":"Rose Dust"};
+var ICONS={"Cozy Home":'<path d="M12 34V26a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v8M8 34a4 4 0 0 1 8 0v8h32v-8a4 4 0 0 1 8 0v12H8zM16 46v6M48 46v6"/>',
+"Christmas DIY":'<path d="M32 8l14 20H18zM32 22l18 22H14zM32 44v12"/>',
+"Quick Ideas":'<path d="M24 38a12 12 0 1 1 16 0v6H24zM26 50h12M28 56h8"/>',
+"Afrohemian Boho":'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="4"/>',
+"Home Gadgets":'<rect x="10" y="18" width="44" height="32" rx="3"/><path d="M10 28h44M26 34h12"/>',
+"Blue Bedroom":'<path d="M8 50V22M8 40h48v10M56 40v-8a6 6 0 0 0-6-6H28v14"/><circle cx="18" cy="32" r="4"/>',
+"Mirrors":'<path d="M20 52V26a12 12 0 0 1 24 0v26zM26 28a6 6 0 0 1 6-6"/>',
+"Lighting":'<path d="M20 30l6-18h12l6 18zM32 30v22M22 54h20"/>',
+"Luxury Living":'<path d="M14 14v36M24 14v36M34 14v36M44 14v36M10 54h44"/>',
+"Aesthetic Room":'<rect x="12" y="12" width="40" height="40"/><rect x="20" y="20" width="24" height="24"/>'};
+var ROOM='<svg viewBox="0 0 480 400" role="img" aria-label="Illustration of a styled living room with an arched mirror, sofa, pendant lamp and plant"><rect width="480" height="400" fill="#C9D8D1"/><rect y="318" width="480" height="82" fill="#B79870"/><path d="M0 318h480" stroke="#9E7F58" stroke-width="4"/><ellipse cx="190" cy="352" rx="150" ry="20" fill="#E4D5BE"/><path d="M160 262V128a50 50 0 0 1 100 0v134z" fill="#EEF4F2" stroke="#A9772B" stroke-width="7"/><path d="M186 240V140M200 240V150" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><line x1="385" y1="0" x2="385" y2="92" stroke="#2A2230" stroke-width="3"/><path d="M350 130a35 40 0 0 1 70 0z" fill="#A9772B"/><circle cx="385" cy="136" r="48" fill="#F7D98B" opacity=".28"/><rect x="330" y="170" width="90" height="70" fill="#F4EFE6" stroke="#2A2230" stroke-width="4"/><circle cx="375" cy="205" r="20" fill="#C4868E"/><rect x="50" y="268" width="250" height="56" rx="26" fill="#C4868E"/><rect x="62" y="236" width="226" height="52" rx="24" fill="#B4727B"/><rect x="78" y="252" width="62" height="40" rx="14" fill="#E9C9CD"/><rect x="214" y="252" width="62" height="40" rx="14" fill="#F2E6C8"/><path d="M74 324v18M276 324v18" stroke="#2A2230" stroke-width="5" stroke-linecap="round"/><circle cx="372" cy="296" r="30" fill="#8A5F1C"/><path d="M372 326v14M356 342h32" stroke="#2A2230" stroke-width="5" stroke-linecap="round"/><path d="M420 330h40l-6 44h-28z" fill="#E4D5BE"/><path d="M440 332C420 300 420 270 440 250c20 20 20 50 0 82zM440 332c-28-14-40-34-34-56 24 8 38 26 34 56zM440 332c26-10 40-30 36-52-24 6-38 24-36 52z" fill="#4F7A5A"/></svg>';
+var CATS=["All"].concat(POSTS.map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var current="All",view=document.getElementById("view");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function icon(c,s){return '<svg viewBox="0 0 64 64" width="'+(s||72)+'" height="'+(s||72)+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[c]+'</svg>'}
+function chip(p){return '<a class="chip" href="#'+p.id+'"><div class="swatch" style="background:'+p.color+'">'+icon(p.cat)+'</div><div class="info"><div class="tone"><i style="background:'+p.color+'"></i>'+esc(NAMES[p.cat])+', '+esc(p.date)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p></div></a>'}
+function moods(){var h='<div class="moods" role="group" aria-label="Filter by board">';
+ CATS.forEach(function(c,i){var col=i?POSTS.filter(function(p){return p.cat===c})[0].color:"var(--ink)";h+='<button type="button" class="mood" data-cat="'+esc(c)+'" aria-pressed="'+(c===current)+'"><i style="background:'+col+'"></i>'+esc(c)+'</button>'});
+ return h+'</div>'}
+function bind(fn){view.querySelectorAll("[data-cat]").forEach(function(b){b.addEventListener("click",function(){current=b.getAttribute("data-cat");fn()})})}
+function home(){current="All";
+ view.innerHTML='<section class="hero"><div><h1>Make every room feel like home</h1><p>Cozy corners, mood lighting, boho texture and handmade holiday ideas, written from our Pinterest boards.</p><a class="btn" href="#blog">Read the blog</a></div><div class="room">'+ROOM+'</div></section>'+
+ '<h2 class="sec">Browse by board</h2><p class="sub">Each colour is one of our Pinterest boards.</p>'+moods()+
+ '<h2 class="sec">Latest articles</h2><p class="sub">Fresh from the boards.</p><div class="grid">'+POSTS.slice(0,3).map(chip).join("")+'</div><p style="padding-bottom:50px"><a class="btn" href="#blog">View all articles</a></p>';
+ bind(function(){location.hash="#blog"})}
+function blog(){
+ view.innerHTML='<section style="padding:20px 0 6px"><h1 class="pagetitle">Blog</h1><p class="lead">Articles written from the boards at MH Decor Hub on Pinterest. Choose a board to filter.</p></section>'+moods()+'<div class="grid">'+POSTS.filter(function(p){return current==="All"||p.cat===current}).map(chip).join("")+'</div>';
+ bind(blog)}
+function post(p){var pal="";[100,75,50,30,15].forEach(function(n){pal+='<span style="background:color-mix(in srgb,'+p.color+' '+n+'%,#fff)"></span>'});
+ var h='<article style="--c:'+p.color+'"><a class="back" href="#blog">Back to the blog</a><div class="banner" style="background:'+p.color+'">'+icon(p.cat,96)+'</div><div class="meta">'+esc(NAMES[p.cat])+', '+esc(p.date)+'</div><h1>'+esc(p.title)+'</h1>';
+ p.body.forEach(function(s){if(s[0])h+='<h2>'+esc(s[0])+'</h2>';h+='<p>'+esc(s[1])+'</p>'});
+ h+='<div class="pal"><b>Colours from this board</b><div>'+pal+'</div></div><div class="cta"><h3>From our board “'+esc(p.board)+'”</h3><p>'+p.pins+' pins saved so far. Follow us to see new ideas every day.</p><a class="btn" href="'+PIN+'" target="_blank" rel="noopener">Follow on Pinterest</a></div></article>';
+ view.innerHTML=h}
+var EMAIL="muhammadhuxain@gmail.com";
+function about(){view.innerHTML='<article><a class="back" href="#home">Back to home</a><h1>About Us</h1><p>MH Decor Hub is a home decor blog and Pinterest profile for people who want comfortable, good-looking homes without spending too much. We write about cozy rooms, lighting, mirrors, boho style, smart gadgets and simple storage ideas.</p><h2>What we cover</h2><ul><li>Home decor ideas for living rooms, bedrooms and small spaces</li><li>Lighting guides and lamp ideas</li><li>Smart and space-saving gadgets for the home</li><li>Handmade and budget-friendly decorating projects</li></ul><h2>How we write</h2><p>Our articles are based on the boards we build on Pinterest. We write in plain language, focus on ideas you can actually try and keep our advice practical. Our articles are for inspiration and general guidance, not professional design, electrical or safety advice.</p><h2>Stay in touch</h2><p>Follow us on Pinterest for new pins every day, or use our <a class="back" href="#contact">contact page</a> to send us a message.</p><a class="btn" href="'+PIN+'" target="_blank" rel="noopener">Visit our Pinterest</a></article>'}
+function contact(){view.innerHTML='<article><a class="back" href="#home">Back to home</a><h1>Contact Us</h1><p>Have a question, feedback or an idea for a collaboration? Send us a message and we will reply as soon as we can.</p><div class="cta" style="margin-top:0"><label>Your name<input id="cn" autocomplete="name"></label><label>Your email<input id="ce" type="email" autocomplete="email"></label><label>Message<textarea id="cm" rows="5"></textarea></label><button class="btn" id="cs" type="button">Send message</button><p class="meta" style="margin:12px 0 0">This opens your email app with the message ready to send.</p></div><p style="margin-top:24px">You can also message us on <a class="back" href="'+PIN+'" target="_blank" rel="noopener">Pinterest</a>.</p></article>';
+ document.getElementById("cs").addEventListener("click",function(){var n=document.getElementById("cn").value,e=document.getElementById("ce").value,m=document.getElementById("cm").value;
+  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Message from "+(n||"a reader"))+"&body="+encodeURIComponent(m+"\n\n"+n+" "+e)})}
+function privacy(){view.innerHTML='<article><a class="back" href="#home">Back to home</a><h1>Privacy Policy</h1><p class="meta">Last updated: December 3, 2026</p><p>This policy explains how MH Decor Hub (“we”, “us”) handles information when you visit this website.</p><h2>Information we collect</h2><p>We do not ask you to create an account and we do not sell personal information. If you contact us by email, we receive the details you send, such as your name, email address and message, and we use them only to reply.</p><h2>Cookies and similar technologies</h2><p>This site may use cookies or similar technologies, including those set by third-party services such as Google Fonts, analytics tools or advertising partners. You can control or delete cookies in your browser settings.</p><h2>Advertising and affiliate links</h2><p>If we show ads or use affiliate links in the future, third-party vendors, including Google, may use cookies to show ads based on your visits to this and other sites. You can manage personalised advertising at adssettings.google.com. Any affiliate links will be disclosed.</p><h2>Third-party links</h2><p>Our articles link to other websites, including Pinterest. We are not responsible for the privacy practices or content of those sites, so please read their policies.</p><h2>Children’s privacy</h2><p>This site is intended for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children.</p><h2>Your choices</h2><p>You can ask us to delete any message you have sent us by contacting us. You can also block cookies in your browser.</p><h2>Changes to this policy</h2><p>We may update this policy from time to time. The date at the top shows when it was last changed.</p><h2>Contact</h2><p>For questions about this policy, use our <a class="back" href="#contact">contact page</a>.</p></article>'}
+function route(){var id=(location.hash||"#home").slice(1);var p=POSTS.filter(function(x){return x.id===id})[0];
+ if(p)post(p);else if(id==="about")about();else if(id==="blog")blog();else if(id==="contact")contact();else if(id==="privacy")privacy();else home();
+ window.scrollTo(0,0);document.title=p?p.title+" – MH Decor Hub":"MH Decor Hub – Home decor ideas and guides"}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
